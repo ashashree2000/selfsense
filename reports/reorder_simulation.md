@@ -1,10 +1,10 @@
 # Reorder policy simulation (SIMULATED on SYNTHETIC data)
 
-Window 2026-08-16 .. 2026-11-14 (91 days, 16 products). True latent demand replayed; forecasts refreshed every 7 days using only past data.
+Window 2026-08-23 .. 2026-11-21 (91 days, 16 products). True latent demand replayed; forecasts refreshed every 7 days using only past data.
 
 | policy | stockout_product_days | stockout_rate | lost_units | fill_rate | avg_units_on_hand | avg_stock_value | orders_placed |
 |---|---|---|---|---|---|---|---|
-| fixed | 134 | 0.092 | 937.0 | 0.8806 | 354.8 | 46164.0 | 148 |
-| forecast_sl90 | 38 | 0.0261 | 253.0 | 0.9678 | 422.8 | 55586.0 | 207 |
-| forecast_sl95 | 23 | 0.0158 | 171.0 | 0.9782 | 454.7 | 60283.0 | 212 |
-| forecast_sl98 | 22 | 0.0151 | 161.0 | 0.9795 | 493.8 | 65808.0 | 212 |
+| fixed | 144 | 0.0989 | 919.0 | 0.8816 | 354.6 | 45640.0 | 150 |
+| forecast_sl90 | 44 | 0.0302 | 234.0 | 0.9698 | 448.6 | 58952.0 | 205 |
+| forecast_sl95 | 35 | 0.024 | 207.0 | 0.9733 | 483.9 | 63450.0 | 209 |
+| forecast_sl98 | 32 | 0.022 | 192.0 | 0.9753 | 519.8 | 68859.0 | 209 |

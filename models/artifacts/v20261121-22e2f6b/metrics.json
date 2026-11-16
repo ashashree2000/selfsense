@@ -1,0 +1,91 @@
+{
+ "holdout_overall": [
+  {
+   "model": "gbm",
+   "wape": 0.5068,
+   "bias": -0.0422,
+   "mase": 0.7847,
+   "n": 409,
+   "actual_units": 2125.0,
+   "coverage_80": 0.7555
+  },
+  {
+   "model": "holt_winters",
+   "wape": 0.5177,
+   "bias": -0.0354,
+   "mase": 0.7962,
+   "n": 409,
+   "actual_units": 2125.0,
+   "coverage_80": 0.7702
+  },
+  {
+   "model": "moving_average",
+   "wape": 0.5785,
+   "bias": 0.0761,
+   "mase": 0.8805,
+   "n": 409,
+   "actual_units": 2125.0,
+   "coverage_80": 0.6993
+  },
+  {
+   "model": "seasonal_naive",
+   "wape": 0.7252,
+   "bias": 0.1247,
+   "mase": 1.1017,
+   "n": 409,
+   "actual_units": 2125.0,
+   "coverage_80": 0.7897
+  },
+  {
+   "model": "selected_per_category",
+   "wape": 0.5128,
+   "bias": -0.0,
+   "mase": 0.7899,
+   "n": 409,
+   "actual_units": 2125.0,
+   "coverage_80": 0.7579
+  }
+ ],
+ "backtest_overall": [
+  {
+   "model": "gbm",
+   "wape": 0.5001,
+   "bias": -0.0372,
+   "mase": 0.7526,
+   "n": 4021,
+   "actual_units": 19190.0
+  },
+  {
+   "model": "holt_winters",
+   "wape": 0.5123,
+   "bias": 0.0035,
+   "mase": 0.7711,
+   "n": 4021,
+   "actual_units": 19190.0
+  },
+  {
+   "model": "moving_average",
+   "wape": 0.5294,
+   "bias": 0.0088,
+   "mase": 0.791,
+   "n": 4021,
+   "actual_units": 19190.0
+  },
+  {
+   "model": "seasonal_naive",
+   "wape": 0.6978,
+   "bias": 0.0013,
+   "mase": 1.0406,
+   "n": 4021,
+   "actual_units": 19190.0
+  },
+  {
+   "model": "selected_per_category",
+   "wape": 0.4997,
+   "bias": -0.0261,
+   "mase": 0.7523,
+   "n": 4021,
+   "actual_units": 19190.0
+  }
+ ]
+}

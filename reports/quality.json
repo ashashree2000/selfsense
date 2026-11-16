@@ -1,5 +1,5 @@
 {
- "as_of": "2026-11-14",
+ "as_of": "2026-11-21",
  "data": "SYNTHETIC",
  "scores": [
   {
@@ -36,9 +36,9 @@
   },
   {
    "check": "shrinkage",
-   "planted": 3,
-   "flagged": 3,
-   "true_positives": 3,
+   "planted": 2,
+   "flagged": 2,
+   "true_positives": 2,
    "precision": 1.0,
    "recall": 1.0
   },
@@ -53,9 +53,9 @@
   {
    "check": "demand_drop",
    "planted": 6,
-   "flagged": 6,
+   "flagged": 7,
    "true_positives": 1,
-   "precision": 0.16666666666666666,
+   "precision": 0.14285714285714285,
    "recall": 0.16666666666666666
   }
  ],
@@ -112,9 +112,8 @@
    "Ledger row 7525 (Monsoon Strong Beer, 2026-11-03): recorded balance 52, rebuilt balance 55"
   ],
   "shrinkage": [
-   "Silver Crest Whisky 750ml: shelf count 0 vs ledger 1 (missing 1 units)",
-   "Copper Leaf Brandy 90ml: shelf count 31 vs ledger 37 (missing 6 units)",
-   "Northfield Lager: shelf count 34 vs ledger 43 (missing 9 units)"
+   "Silver Crest Whisky 750ml: shelf count 4 vs ledger 8 (missing 4 units)",
+   "Northfield Lager: shelf count 110 vs ledger 119 (missing 9 units)"
   ],
   "demand_spike": [
    "Spike: 150ml on 2025-08-03 sold 14 vs ~4 expected",
@@ -135,6 +134,7 @@
   ],
   "demand_drop": [
    "Drop: 180ml on 2025-10-18 sold 7 vs ~28 expected",
+   "Drop: 375ml on 2026-11-20 sold 4 vs ~17 expected",
    "Drop: Beer on 2026-04-12 sold 10 vs ~45 expected",
    "Drop: Beer on 2026-05-01 sold 0 vs ~36 expected",
    "Drop: Beer on 2026-05-24 sold 24 vs ~58 expected",
@@ -147,8 +147,8 @@
   "credit_sale_no_name": 11,
   "sale_at_zero_stock": 14,
   "ledger_balance_mismatch": 11,
-  "shrinkage": 3,
+  "shrinkage": 2,
   "demand_spike": 15,
-  "demand_drop": 6
+  "demand_drop": 7
  }
 }
