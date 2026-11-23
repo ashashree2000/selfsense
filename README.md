@@ -36,29 +36,29 @@ The FastAPI service serves the same results for other systems; the app doesn't n
 ## Results
 
 <!-- RESULTS:START -->
-Updated automatically by the weekly retraining job. Data up to 2026-11-21.
+Updated automatically by the weekly retraining job. Data up to 2026-11-28.
 
 ### Forecast error on the last 28 days (held out)
 
 | Model | WAPE | vs baseline | MASE | 80% range coverage |
 |---|---|---|---|---|
-| Seasonal naive (baseline) | 72.5% | — | 1.10 | 79.0% |
-| Moving average | 57.9% | -20% | 0.88 | 69.9% |
-| Holt-Winters | 51.8% | -29% | 0.80 | 77.0% |
-| Gradient boosting | 50.7% | -30% | 0.78 | 75.5% |
+| Seasonal naive (baseline) | 70.5% | — | 1.09 | 77.7% |
+| Moving average | 57.5% | -19% | 0.87 | 67.7% |
+| Holt-Winters | 52.3% | -26% | 0.81 | 75.7% |
+| Gradient boosting | 49.8% | -29% | 0.79 | 75.7% |
 
-The live model uses the best model per category, chosen on the backtest (gradient boosting for 6, holt-winters for 1 of 7 categories): 51.3% WAPE.
+The live model uses the best model per category, chosen on the backtest (gradient boosting for 6, holt-winters for 1 of 7 categories): 49.7% WAPE.
 
-On festival days, gradient boosting had 56.4% WAPE vs 59.2% for the baseline. All models still under-forecast festivals.
+On festival days, gradient boosting had 57.8% WAPE vs 58.2% for the baseline. All models still under-forecast festivals.
 
 ### Reorder simulation (91 days, simulated)
 
 | Policy | Out-of-stock product-days | Lost sales (units) | Fill rate | Avg stock held (units) |
 |---|---|---|---|---|
-| Current fixed rule | 144 | 919 | 88.2% | 355 |
-| Forecast-based, 90% service | 44 | 234 | 97.0% | 449 |
-| Forecast-based, 95% service | 35 | 207 | 97.3% | 484 |
-| Forecast-based, 98% service | 32 | 192 | 97.5% | 520 |
+| Current fixed rule | 120 | 670 | 91.4% | 353 |
+| Forecast-based, 90% service | 26 | 128 | 98.4% | 427 |
+| Forecast-based, 95% service | 21 | 126 | 98.4% | 463 |
+| Forecast-based, 98% service | 15 | 87 | 98.9% | 500 |
 
 ### Data checks (against problems planted in the synthetic data)
 
@@ -68,7 +68,7 @@ On festival days, gradient boosting had 56.4% WAPE vs 59.2% for the baseline. Al
 | Credit sale no name | 11 | 11 | 100.0% | 100.0% |
 | Sale at zero stock | 14 | 14 | 100.0% | 100.0% |
 | Ledger balance mismatch | 11 | 11 | 100.0% | 100.0% |
-| Shrinkage | 2 | 2 | 100.0% | 100.0% |
+| Shrinkage | 3 | 3 | 100.0% | 100.0% |
 | Demand spike | 9 | 15 | 26.7% | 44.4% |
 | Demand drop | 6 | 7 | 14.3% | 16.7% |
 
@@ -76,14 +76,14 @@ On festival days, gradient boosting had 56.4% WAPE vs 59.2% for the baseline. Al
 
 | Version | Holdout WAPE | Previous model, same days | Result |
 |---|---|---|---|
-| v20261024-cf5c843 | 49.1% | 49.4% | replaced later |
 | v20261031-eed90a8 | 49.3% | 49.1% | replaced later |
 | v20261107-f26f9a6 | 51.4% | 51.6% | replaced later |
 | v20261114-0964121 | 47.4% | 47.6% | replaced later |
 | v20261114-146a28d | 47.4% | 47.4% | replaced later |
-| v20261121-22e2f6b | 51.3% | 50.4% | live |
+| v20261121-22e2f6b | 51.3% | 50.4% | replaced later |
+| v20261128-1a711f6 | 49.7% | 51.7% | live |
 
-Last week's live forecast error was 54.4% (holdout at training: 47.4%). Drift check: no drift detected.
+Last week's live forecast error was 53.1% (holdout at training: 51.3%). Drift check: no drift detected.
 <!-- RESULTS:END -->
 
 ## Design choices

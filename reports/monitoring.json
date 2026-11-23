@@ -70,18 +70,28 @@
    "live_wape": 0.5436,
    "backtest_wape_of_model": 0.5022,
    "holdout_wape_of_model": 0.474
+  },
+  {
+   "forecast_made_at": "2026-11-21",
+   "model_version": "v20261121-22e2f6b",
+   "scored_through": "2026-11-28",
+   "days": 7,
+   "n": 98,
+   "live_wape": 0.531,
+   "backtest_wape_of_model": 0.4997,
+   "holdout_wape_of_model": 0.5128
   }
  ],
  "latest_drift": {
   "recent_window_days": 28,
-  "recent_mean_daily_units": 78.9,
-  "training_mean_daily_units": 71.4,
-  "mean_shift": 0.1055,
-  "ks_stat": 0.1972,
-  "ks_pvalue": 0.24029,
-  "live_to_holdout_error_ratio": 1.147,
+  "recent_mean_daily_units": 78.2,
+  "training_mean_daily_units": 71.5,
+  "mean_shift": 0.0935,
+  "ks_stat": 0.1548,
+  "ks_pvalue": 0.52164,
+  "live_to_holdout_error_ratio": 1.035,
   "alert": false,
   "rule": "alert if (KS p<0.01 and |mean shift|>15%) or live WAPE > 1.5x holdout WAPE",
-  "as_of": "2026-11-21"
+  "as_of": "2026-11-28"
  }
 }

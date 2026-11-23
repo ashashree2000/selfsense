@@ -1,6 +1,6 @@
 {
- "production": "v20261121-22e2f6b",
- "current_as_of": "2026-11-21",
+ "production": "v20261128-1a711f6",
+ "current_as_of": "2026-11-28",
  "promotion_threshold": 0.02,
  "versions": [
   {
@@ -207,8 +207,31 @@
    "holdout_wape_seasonal_naive": 0.7252,
    "holdout_coverage_80_selected": 0.7579,
    "champion_wape_on_same_holdout": 0.5043,
-   "status": "production",
+   "status": "archived",
    "decision": "candidate 0.5128 <= champion 0.5043 x (1+0.02)"
+  },
+  {
+   "version": "v20261128-1a711f6",
+   "as_of": "2026-11-28",
+   "created_at": "2026-11-23T10:45:35+00:00",
+   "code_hash": "e987636b9a8d",
+   "data_hash": "7a3d6e79320e",
+   "selection": {
+    "150ml": "gbm",
+    "180ml": "gbm",
+    "375ml": "gbm",
+    "750ml": "gbm",
+    "90ml": "holt_winters",
+    "Beer": "gbm",
+    "Wine": "gbm"
+   },
+   "holdout_wape_selected": 0.4967,
+   "backtest_wape_selected": 0.5024,
+   "holdout_wape_seasonal_naive": 0.7055,
+   "holdout_coverage_80_selected": 0.7618,
+   "champion_wape_on_same_holdout": 0.5172,
+   "status": "production",
+   "decision": "candidate 0.4967 <= champion 0.5172 x (1+0.02)"
   }
  ]
 }

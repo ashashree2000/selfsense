@@ -1,5 +1,5 @@
 {
- "as_of": "2026-11-21",
+ "as_of": "2026-11-28",
  "data": "SYNTHETIC",
  "scores": [
   {
@@ -36,9 +36,9 @@
   },
   {
    "check": "shrinkage",
-   "planted": 2,
-   "flagged": 2,
-   "true_positives": 2,
+   "planted": 3,
+   "flagged": 3,
+   "true_positives": 3,
    "precision": 1.0,
    "recall": 1.0
   },
@@ -113,7 +113,8 @@
   ],
   "shrinkage": [
    "Silver Crest Whisky 750ml: shelf count 4 vs ledger 8 (missing 4 units)",
-   "Northfield Lager: shelf count 110 vs ledger 119 (missing 9 units)"
+   "Copper Leaf Brandy 90ml: shelf count 5 vs ledger 11 (missing 6 units)",
+   "Northfield Lager: shelf count 38 vs ledger 47 (missing 9 units)"
   ],
   "demand_spike": [
    "Spike: 150ml on 2025-08-03 sold 14 vs ~4 expected",
@@ -147,7 +148,7 @@
   "credit_sale_no_name": 11,
   "sale_at_zero_stock": 14,
   "ledger_balance_mismatch": 11,
-  "shrinkage": 2,
+  "shrinkage": 3,
   "demand_spike": 15,
   "demand_drop": 7
  }
