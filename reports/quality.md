@@ -1,10 +1,10 @@
-# Data-quality checks (SYNTHETIC data, as of 2026-11-28)
+# Data-quality checks (SYNTHETIC data, as of 2026-12-05)
 
 Scored against the anomalies planted by the generator.
 
 | check | planted | flagged | TP | precision | recall |
 |---|---|---|---|---|---|
-| duplicate_sale | 7 | 7 | 7 | 1.00 | 1.00 |
+| duplicate_sale | 8 | 8 | 8 | 1.00 | 1.00 |
 | credit_sale_no_name | 11 | 11 | 11 | 1.00 | 1.00 |
 | sale_at_zero_stock | 14 | 14 | 14 | 1.00 | 1.00 |
 | ledger_balance_mismatch | 11 | 11 | 11 | 1.00 | 1.00 |

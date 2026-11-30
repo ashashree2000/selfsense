@@ -1,12 +1,12 @@
 {
- "as_of": "2026-11-28",
+ "as_of": "2026-12-05",
  "data": "SYNTHETIC",
  "scores": [
   {
    "check": "duplicate_sale",
-   "planted": 7,
-   "flagged": 7,
-   "true_positives": 7,
+   "planted": 8,
+   "flagged": 8,
+   "true_positives": 8,
    "precision": 1.0,
    "recall": 1.0
   },
@@ -67,7 +67,8 @@
    "Duplicate of sale SALE-4899 (Silver Crest Whisky 90ml, 2026-06-22)",
    "Duplicate of sale SALE-5036 (Silver Crest Whisky 90ml, 2026-07-02)",
    "Duplicate of sale SALE-5483 (Silver Crest Whisky 90ml, 2026-08-03)",
-   "Duplicate of sale SALE-6062 (Silver Crest Whisky 90ml, 2026-09-14)"
+   "Duplicate of sale SALE-6062 (Silver Crest Whisky 90ml, 2026-09-14)",
+   "Duplicate of sale SALE-7124 (Silver Crest Whisky 90ml, 2026-11-30)"
   ],
   "credit_sale_no_name": [
    "Credit sale SALE-0711 (2025-08-24, 80) has no customer name",
@@ -112,9 +113,9 @@
    "Ledger row 7525 (Monsoon Strong Beer, 2026-11-03): recorded balance 52, rebuilt balance 55"
   ],
   "shrinkage": [
-   "Silver Crest Whisky 750ml: shelf count 4 vs ledger 8 (missing 4 units)",
-   "Copper Leaf Brandy 90ml: shelf count 5 vs ledger 11 (missing 6 units)",
-   "Northfield Lager: shelf count 38 vs ledger 47 (missing 9 units)"
+   "Silver Crest Whisky 750ml: shelf count 10 vs ledger 14 (missing 4 units)",
+   "Copper Leaf Brandy 90ml: shelf count 16 vs ledger 22 (missing 6 units)",
+   "Northfield Lager: shelf count 102 vs ledger 111 (missing 9 units)"
   ],
   "demand_spike": [
    "Spike: 150ml on 2025-08-03 sold 14 vs ~4 expected",
@@ -144,7 +145,7 @@
   ]
  },
  "counts": {
-  "duplicate_sale": 7,
+  "duplicate_sale": 8,
   "credit_sale_no_name": 11,
   "sale_at_zero_stock": 14,
   "ledger_balance_mismatch": 11,
