@@ -36,29 +36,27 @@ The FastAPI service serves the same results for other systems; the app doesn't n
 ## Results
 
 <!-- RESULTS:START -->
-Updated automatically by the weekly retraining job. Data up to 2026-12-05.
+Updated automatically by the weekly retraining job. Data up to 2026-12-12.
 
 ### Forecast error on the last 28 days (held out)
 
 | Model | WAPE | vs baseline | MASE | 80% range coverage |
 |---|---|---|---|---|
-| Seasonal naive (baseline) | 69.1% | — | 1.06 | 82.6% |
-| Moving average | 53.4% | -23% | 0.84 | 70.8% |
-| Holt-Winters | 49.5% | -28% | 0.78 | 76.9% |
-| Gradient boosting | 47.6% | -31% | 0.76 | 76.4% |
+| Seasonal naive (baseline) | 63.3% | — | 1.02 | 81.2% |
+| Moving average | 50.7% | -20% | 0.81 | 72.1% |
+| Holt-Winters | 48.7% | -23% | 0.77 | 78.0% |
+| Gradient boosting | 47.4% | -25% | 0.76 | 75.8% |
 
-The live model uses the best model per category, chosen on the backtest (gradient boosting for 6, holt-winters for 1 of 7 categories): 50.1% WAPE.
-
-On festival days, gradient boosting had 56.4% WAPE vs 59.2% for the baseline. All models still under-forecast festivals.
+The live model uses the best model per category, chosen on the backtest (gradient boosting for 6, holt-winters for 1 of 7 categories): 46.5% WAPE.
 
 ### Reorder simulation (91 days, simulated)
 
 | Policy | Out-of-stock product-days | Lost sales (units) | Fill rate | Avg stock held (units) |
 |---|---|---|---|---|
-| Current fixed rule | 118 | 671 | 91.3% | 354 |
-| Forecast-based, 90% service | 34 | 183 | 97.6% | 434 |
-| Forecast-based, 95% service | 26 | 139 | 98.2% | 468 |
-| Forecast-based, 98% service | 21 | 103 | 98.7% | 506 |
+| Current fixed rule | 146 | 811 | 89.7% | 352 |
+| Forecast-based, 90% service | 36 | 187 | 97.6% | 428 |
+| Forecast-based, 95% service | 27 | 152 | 98.1% | 459 |
+| Forecast-based, 98% service | 25 | 133 | 98.3% | 497 |
 
 ### Data checks (against problems planted in the synthetic data)
 
@@ -69,21 +67,21 @@ On festival days, gradient boosting had 56.4% WAPE vs 59.2% for the baseline. Al
 | Sale at zero stock | 14 | 14 | 100.0% | 100.0% |
 | Ledger balance mismatch | 11 | 11 | 100.0% | 100.0% |
 | Shrinkage | 3 | 3 | 100.0% | 100.0% |
-| Demand spike | 9 | 15 | 26.7% | 44.4% |
+| Demand spike | 9 | 16 | 25.0% | 44.4% |
 | Demand drop | 6 | 7 | 14.3% | 16.7% |
 
 ### Model history
 
 | Version | Holdout WAPE | Previous model, same days | Result |
 |---|---|---|---|
-| v20261107-f26f9a6 | 51.4% | 51.6% | replaced later |
 | v20261114-0964121 | 47.4% | 47.6% | replaced later |
 | v20261114-146a28d | 47.4% | 47.4% | replaced later |
 | v20261121-22e2f6b | 51.3% | 50.4% | replaced later |
-| v20261128-1a711f6 | 49.7% | 51.7% | live |
+| v20261128-1a711f6 | 49.7% | 51.7% | replaced later |
 | v20261205-9212d53 | 50.1% | 46.5% | rejected |
+| v20261212-cc37e4e | 46.5% | 46.5% | live |
 
-Last week's live forecast error was 39.4% (holdout at training: 49.7%). Drift check: no drift detected.
+Last week's live forecast error was 42.7% (holdout at training: 49.7%). Drift check: no drift detected.
 <!-- RESULTS:END -->
 
 ## Design choices
