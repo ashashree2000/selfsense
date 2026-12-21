@@ -1,8 +1,8 @@
 {
  "data": "SYNTHETIC (simulated on true latent demand)",
  "window": [
-  "2026-09-20",
-  "2026-12-19"
+  "2026-09-27",
+  "2026-12-26"
  ],
  "days": 91,
  "products": 16,
@@ -11,43 +11,43 @@
  "results": [
   {
    "policy": "fixed",
-   "stockout_product_days": 136,
-   "stockout_rate": 0.0934,
-   "lost_units": 834.0,
-   "fill_rate": 0.8945,
-   "avg_units_on_hand": 353.1,
-   "avg_stock_value": 45817.0,
-   "orders_placed": 159
+   "stockout_product_days": 147,
+   "stockout_rate": 0.101,
+   "lost_units": 772.0,
+   "fill_rate": 0.9037,
+   "avg_units_on_hand": 353.3,
+   "avg_stock_value": 45290.0,
+   "orders_placed": 160
   },
   {
    "policy": "forecast_sl90",
-   "stockout_product_days": 30,
-   "stockout_rate": 0.0206,
-   "lost_units": 206.0,
-   "fill_rate": 0.9739,
-   "avg_units_on_hand": 441.7,
-   "avg_stock_value": 57794.0,
-   "orders_placed": 213
+   "stockout_product_days": 29,
+   "stockout_rate": 0.0199,
+   "lost_units": 140.0,
+   "fill_rate": 0.9825,
+   "avg_units_on_hand": 433.3,
+   "avg_stock_value": 57160.0,
+   "orders_placed": 214
   },
   {
    "policy": "forecast_sl95",
-   "stockout_product_days": 25,
-   "stockout_rate": 0.0172,
-   "lost_units": 170.0,
-   "fill_rate": 0.9785,
-   "avg_units_on_hand": 476.0,
-   "avg_stock_value": 62789.0,
-   "orders_placed": 215
+   "stockout_product_days": 21,
+   "stockout_rate": 0.0144,
+   "lost_units": 90.0,
+   "fill_rate": 0.9888,
+   "avg_units_on_hand": 466.1,
+   "avg_stock_value": 62299.0,
+   "orders_placed": 217
   },
   {
    "policy": "forecast_sl98",
-   "stockout_product_days": 22,
-   "stockout_rate": 0.0151,
-   "lost_units": 151.0,
-   "fill_rate": 0.9809,
-   "avg_units_on_hand": 510.2,
-   "avg_stock_value": 68047.0,
-   "orders_placed": 214
+   "stockout_product_days": 13,
+   "stockout_rate": 0.0089,
+   "lost_units": 74.0,
+   "fill_rate": 0.9908,
+   "avg_units_on_hand": 503.8,
+   "avg_stock_value": 67787.0,
+   "orders_placed": 218
   }
  ]
 }

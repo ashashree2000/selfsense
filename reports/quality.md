@@ -1,4 +1,4 @@
-# Data-quality checks (SYNTHETIC data, as of 2026-12-19)
+# Data-quality checks (SYNTHETIC data, as of 2026-12-26)
 
 Scored against the anomalies planted by the generator.
 
@@ -8,6 +8,6 @@ Scored against the anomalies planted by the generator.
 | credit_sale_no_name | 11 | 11 | 11 | 1.00 | 1.00 |
 | sale_at_zero_stock | 14 | 14 | 14 | 1.00 | 1.00 |
 | ledger_balance_mismatch | 11 | 11 | 11 | 1.00 | 1.00 |
-| shrinkage | 3 | 3 | 3 | 1.00 | 1.00 |
+| shrinkage | 2 | 2 | 2 | 1.00 | 1.00 |
 | demand_spike | 9 | 17 | 4 | 0.24 | 0.44 |
 | demand_drop | 6 | 7 | 1 | 0.14 | 0.17 |

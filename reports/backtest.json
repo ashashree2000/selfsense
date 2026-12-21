@@ -1,745 +1,786 @@
 {
- "as_of": "2026-12-19",
+ "as_of": "2026-12-26",
  "data": "SYNTHETIC",
  "horizon_days": 14,
  "backtest_origins": [
-  "2026-02-14",
-  "2026-02-28",
-  "2026-03-14",
-  "2026-03-28",
-  "2026-04-11",
-  "2026-04-25",
-  "2026-05-09",
-  "2026-05-23",
-  "2026-06-06",
-  "2026-06-20",
-  "2026-07-04",
-  "2026-07-18",
-  "2026-08-01",
-  "2026-08-15",
-  "2026-08-29",
-  "2026-09-12",
-  "2026-09-26",
-  "2026-10-10",
-  "2026-10-24",
-  "2026-11-07"
+  "2026-02-21",
+  "2026-03-07",
+  "2026-03-21",
+  "2026-04-04",
+  "2026-04-18",
+  "2026-05-02",
+  "2026-05-16",
+  "2026-05-30",
+  "2026-06-13",
+  "2026-06-27",
+  "2026-07-11",
+  "2026-07-25",
+  "2026-08-08",
+  "2026-08-22",
+  "2026-09-05",
+  "2026-09-19",
+  "2026-10-03",
+  "2026-10-17",
+  "2026-10-31",
+  "2026-11-14"
  ],
  "holdout_origins": [
-  "2026-11-21",
-  "2026-12-05"
+  "2026-11-28",
+  "2026-12-12"
  ],
  "scoring_excludes": "stock-out days (censored demand) and dry days",
  "interval": "80% split-conformal (backtest residual quantiles 10%/90% per model x product x horizon bucket)",
  "selection_per_category": {
-  "150ml": "gbm",
+  "150ml": "holt_winters",
   "180ml": "gbm",
   "375ml": "gbm",
   "750ml": "gbm",
-  "90ml": "gbm",
+  "90ml": "holt_winters",
   "Beer": "gbm",
   "Wine": "gbm"
  },
  "backtest_overall": [
   {
    "model": "gbm",
-   "wape": 0.4972,
-   "bias": -0.0492,
-   "mase": 0.7514,
-   "n": 4034,
-   "actual_units": 19524.0
+   "wape": 0.5015,
+   "bias": -0.0541,
+   "mase": 0.7613,
+   "n": 4025,
+   "actual_units": 19588.0
   },
   {
    "model": "holt_winters",
-   "wape": 0.5085,
-   "bias": -0.0195,
-   "mase": 0.7697,
-   "n": 4034,
-   "actual_units": 19524.0
+   "wape": 0.5081,
+   "bias": -0.0256,
+   "mase": 0.7708,
+   "n": 4025,
+   "actual_units": 19588.0
   },
   {
    "model": "moving_average",
-   "wape": 0.5297,
+   "wape": 0.532,
    "bias": -0.0053,
-   "mase": 0.7948,
-   "n": 4034,
-   "actual_units": 19524.0
+   "mase": 0.8002,
+   "n": 4025,
+   "actual_units": 19588.0
   },
   {
    "model": "seasonal_naive",
-   "wape": 0.6937,
-   "bias": -0.0072,
-   "mase": 1.0397,
-   "n": 4034,
-   "actual_units": 19524.0
+   "wape": 0.6767,
+   "bias": 0.0026,
+   "mase": 1.0217,
+   "n": 4025,
+   "actual_units": 19588.0
   },
   {
    "model": "selected_per_category",
-   "wape": 0.4972,
-   "bias": -0.0492,
-   "mase": 0.7514,
-   "n": 4034,
-   "actual_units": 19524.0
+   "wape": 0.4994,
+   "bias": -0.0459,
+   "mase": 0.7597,
+   "n": 4025,
+   "actual_units": 19588.0
   }
  ],
  "backtest_by_category": [
   {
    "model": "gbm",
    "category": "150ml",
-   "wape": 0.521,
-   "bias": -0.0512,
-   "mase": 0.7429,
-   "n": 261,
-   "actual_units": 1179.0
+   "wape": 0.5296,
+   "bias": -0.0733,
+   "mase": 0.7714,
+   "n": 259,
+   "actual_units": 1196.0
   },
   {
    "model": "gbm",
    "category": "180ml",
-   "wape": 0.4956,
-   "bias": -0.0187,
-   "mase": 0.7058,
-   "n": 777,
-   "actual_units": 3918.0
+   "wape": 0.5059,
+   "bias": -0.0289,
+   "mase": 0.7269,
+   "n": 775,
+   "actual_units": 3939.0
   },
   {
    "model": "gbm",
    "category": "375ml",
-   "wape": 0.6515,
-   "bias": -0.0742,
-   "mase": 0.7118,
+   "wape": 0.6505,
+   "bias": -0.063,
+   "mase": 0.7137,
    "n": 756,
-   "actual_units": 1540.0
+   "actual_units": 1549.0
   },
   {
    "model": "gbm",
    "category": "750ml",
-   "wape": 0.6735,
-   "bias": -0.0297,
-   "mase": 0.6829,
-   "n": 517,
-   "actual_units": 843.0
+   "wape": 0.6698,
+   "bias": -0.0277,
+   "mase": 0.6863,
+   "n": 514,
+   "actual_units": 846.0
   },
   {
    "model": "gbm",
    "category": "90ml",
-   "wape": 0.4363,
-   "bias": -0.0194,
-   "mase": 0.725,
+   "wape": 0.4511,
+   "bias": -0.0296,
+   "mase": 0.7463,
    "n": 781,
-   "actual_units": 6374.0
+   "actual_units": 6375.0
   },
   {
    "model": "gbm",
    "category": "Beer",
-   "wape": 0.4541,
-   "bias": -0.1056,
-   "mase": 0.9282,
+   "wape": 0.4412,
+   "bias": -0.1038,
+   "mase": 0.904,
    "n": 432,
-   "actual_units": 5240.0
+   "actual_units": 5261.0
   },
   {
    "model": "gbm",
    "category": "Wine",
-   "wape": 0.9759,
-   "bias": -0.027,
-   "mase": 0.8445,
-   "n": 510,
-   "actual_units": 430.0
+   "wape": 1.0083,
+   "bias": -0.0061,
+   "mase": 0.8571,
+   "n": 508,
+   "actual_units": 422.0
   },
   {
    "model": "holt_winters",
    "category": "150ml",
-   "wape": 0.5384,
-   "bias": -0.0111,
-   "mase": 0.7674,
-   "n": 261,
-   "actual_units": 1179.0
+   "wape": 0.5283,
+   "bias": -0.034,
+   "mase": 0.7691,
+   "n": 259,
+   "actual_units": 1196.0
   },
   {
    "model": "holt_winters",
    "category": "180ml",
-   "wape": 0.5222,
-   "bias": -0.011,
-   "mase": 0.7401,
-   "n": 777,
-   "actual_units": 3918.0
+   "wape": 0.5201,
+   "bias": -0.0088,
+   "mase": 0.7456,
+   "n": 775,
+   "actual_units": 3939.0
   },
   {
    "model": "holt_winters",
    "category": "375ml",
-   "wape": 0.6628,
-   "bias": -0.0101,
-   "mase": 0.7246,
+   "wape": 0.6576,
+   "bias": -0.0206,
+   "mase": 0.7234,
    "n": 756,
-   "actual_units": 1540.0
+   "actual_units": 1549.0
   },
   {
    "model": "holt_winters",
    "category": "750ml",
-   "wape": 0.6917,
-   "bias": -0.0192,
-   "mase": 0.7036,
-   "n": 517,
-   "actual_units": 843.0
+   "wape": 0.6848,
+   "bias": -0.0304,
+   "mase": 0.7023,
+   "n": 514,
+   "actual_units": 846.0
   },
   {
    "model": "holt_winters",
    "category": "90ml",
-   "wape": 0.4442,
-   "bias": -0.0007,
-   "mase": 0.7382,
+   "wape": 0.4449,
+   "bias": -0.0119,
+   "mase": 0.7385,
    "n": 781,
-   "actual_units": 6374.0
+   "actual_units": 6375.0
   },
   {
    "model": "holt_winters",
    "category": "Beer",
-   "wape": 0.4548,
-   "bias": -0.052,
-   "mase": 0.9306,
+   "wape": 0.4582,
+   "bias": -0.0528,
+   "mase": 0.9356,
    "n": 432,
-   "actual_units": 5240.0
+   "actual_units": 5261.0
   },
   {
    "model": "holt_winters",
    "category": "Wine",
-   "wape": 0.9969,
-   "bias": -0.0378,
-   "mase": 0.8613,
-   "n": 510,
-   "actual_units": 430.0
+   "wape": 1.0132,
+   "bias": -0.0338,
+   "mase": 0.8594,
+   "n": 508,
+   "actual_units": 422.0
   },
   {
    "model": "moving_average",
    "category": "150ml",
-   "wape": 0.5793,
-   "bias": -0.0115,
-   "mase": 0.8248,
-   "n": 261,
-   "actual_units": 1179.0
+   "wape": 0.5799,
+   "bias": -0.028,
+   "mase": 0.8435,
+   "n": 259,
+   "actual_units": 1196.0
   },
   {
    "model": "moving_average",
    "category": "180ml",
-   "wape": 0.5358,
-   "bias": 0.0018,
-   "mase": 0.7592,
-   "n": 777,
-   "actual_units": 3918.0
+   "wape": 0.5304,
+   "bias": -0.0049,
+   "mase": 0.7599,
+   "n": 775,
+   "actual_units": 3939.0
   },
   {
    "model": "moving_average",
    "category": "375ml",
-   "wape": 0.678,
-   "bias": -0.0169,
-   "mase": 0.7433,
+   "wape": 0.6747,
+   "bias": -0.0119,
+   "mase": 0.7445,
    "n": 756,
-   "actual_units": 1540.0
+   "actual_units": 1549.0
   },
   {
    "model": "moving_average",
    "category": "750ml",
-   "wape": 0.7031,
-   "bias": -0.0098,
-   "mase": 0.715,
-   "n": 517,
-   "actual_units": 843.0
+   "wape": 0.6996,
+   "bias": -0.0126,
+   "mase": 0.7163,
+   "n": 514,
+   "actual_units": 846.0
   },
   {
    "model": "moving_average",
    "category": "90ml",
-   "wape": 0.4652,
-   "bias": -0.0064,
-   "mase": 0.7736,
+   "wape": 0.4693,
+   "bias": -0.0076,
+   "mase": 0.7782,
    "n": 781,
-   "actual_units": 6374.0
+   "actual_units": 6375.0
   },
   {
    "model": "moving_average",
    "category": "Beer",
-   "wape": 0.4825,
-   "bias": -0.0032,
-   "mase": 0.9835,
+   "wape": 0.4896,
+   "bias": 0.004,
+   "mase": 0.9992,
    "n": 432,
-   "actual_units": 5240.0
+   "actual_units": 5261.0
   },
   {
    "model": "moving_average",
    "category": "Wine",
-   "wape": 1.0007,
-   "bias": -0.011,
-   "mase": 0.8634,
-   "n": 510,
-   "actual_units": 430.0
+   "wape": 1.0282,
+   "bias": 0.0145,
+   "mase": 0.872,
+   "n": 508,
+   "actual_units": 422.0
   },
   {
    "model": "seasonal_naive",
    "category": "150ml",
-   "wape": 0.6692,
-   "bias": -0.0365,
-   "mase": 0.9553,
-   "n": 261,
-   "actual_units": 1179.0
+   "wape": 0.7475,
+   "bias": 0.0184,
+   "mase": 1.0867,
+   "n": 259,
+   "actual_units": 1196.0
   },
   {
    "model": "seasonal_naive",
    "category": "180ml",
-   "wape": 0.7085,
-   "bias": -0.0041,
-   "mase": 1.0087,
-   "n": 777,
-   "actual_units": 3918.0
+   "wape": 0.7218,
+   "bias": 0.019,
+   "mase": 1.0285,
+   "n": 775,
+   "actual_units": 3939.0
   },
   {
    "model": "seasonal_naive",
    "category": "375ml",
-   "wape": 0.8948,
-   "bias": -0.0506,
-   "mase": 0.985,
+   "wape": 0.8974,
+   "bias": 0.0465,
+   "mase": 0.9855,
    "n": 756,
-   "actual_units": 1540.0
+   "actual_units": 1549.0
   },
   {
    "model": "seasonal_naive",
    "category": "750ml",
-   "wape": 0.962,
-   "bias": -0.0178,
-   "mase": 0.985,
-   "n": 517,
-   "actual_units": 843.0
+   "wape": 0.9078,
+   "bias": -0.0165,
+   "mase": 0.9162,
+   "n": 514,
+   "actual_units": 846.0
   },
   {
    "model": "seasonal_naive",
    "category": "90ml",
-   "wape": 0.6166,
-   "bias": 0.0056,
-   "mase": 1.0247,
+   "wape": 0.6009,
+   "bias": -0.0108,
+   "mase": 1.0,
    "n": 781,
-   "actual_units": 6374.0
+   "actual_units": 6375.0
   },
   {
    "model": "seasonal_naive",
    "category": "Beer",
-   "wape": 0.6353,
-   "bias": -0.0052,
-   "mase": 1.3009,
+   "wape": 0.5721,
+   "bias": -0.0087,
+   "mase": 1.1688,
    "n": 432,
-   "actual_units": 5240.0
+   "actual_units": 5261.0
   },
   {
    "model": "seasonal_naive",
    "category": "Wine",
-   "wape": 1.2349,
-   "bias": 0.007,
-   "mase": 1.0681,
-   "n": 510,
-   "actual_units": 430.0
+   "wape": 1.2322,
+   "bias": 0.0237,
+   "mase": 1.047,
+   "n": 508,
+   "actual_units": 422.0
   }
  ],
  "holdout_overall": [
   {
    "model": "gbm",
-   "wape": 0.4638,
-   "bias": -0.0651,
-   "mase": 0.8138,
-   "n": 387,
-   "actual_units": 2166.0,
-   "coverage_80": 0.7494
+   "wape": 0.4603,
+   "bias": -0.0133,
+   "mase": 0.8379,
+   "n": 381,
+   "actual_units": 2180.0,
+   "coverage_80": 0.7375
   },
   {
    "model": "holt_winters",
-   "wape": 0.4654,
-   "bias": -0.0518,
-   "mase": 0.8056,
-   "n": 387,
-   "actual_units": 2166.0,
-   "coverage_80": 0.7674
+   "wape": 0.4341,
+   "bias": -0.074,
+   "mase": 0.8163,
+   "n": 381,
+   "actual_units": 2180.0,
+   "coverage_80": 0.769
   },
   {
    "model": "moving_average",
-   "wape": 0.4695,
-   "bias": -0.043,
-   "mase": 0.833,
-   "n": 387,
-   "actual_units": 2166.0,
-   "coverage_80": 0.77
+   "wape": 0.4475,
+   "bias": -0.0697,
+   "mase": 0.8365,
+   "n": 381,
+   "actual_units": 2180.0,
+   "coverage_80": 0.7927
   },
   {
    "model": "seasonal_naive",
-   "wape": 0.5753,
-   "bias": -0.1034,
-   "mase": 1.0094,
-   "n": 387,
-   "actual_units": 2166.0,
-   "coverage_80": 0.8372
+   "wape": 0.561,
+   "bias": -0.0509,
+   "mase": 1.0445,
+   "n": 381,
+   "actual_units": 2180.0,
+   "coverage_80": 0.811
   },
   {
    "model": "selected_per_category",
-   "wape": 0.4638,
-   "bias": -0.0651,
-   "mase": 0.8138,
-   "n": 387,
-   "actual_units": 2166.0,
-   "coverage_80": 0.7494
+   "wape": 0.4384,
+   "bias": -0.078,
+   "mase": 0.8164,
+   "n": 381,
+   "actual_units": 2180.0,
+   "coverage_80": 0.7533
   }
  ],
  "holdout_by_category": [
   {
    "model": "gbm",
    "category": "150ml",
-   "wape": 0.4696,
-   "bias": -0.2788,
-   "mase": 0.9011,
-   "n": 23,
-   "actual_units": 139.0
+   "wape": 0.487,
+   "bias": -0.1609,
+   "mase": 0.9385,
+   "n": 24,
+   "actual_units": 146.0
   },
   {
    "model": "gbm",
    "category": "180ml",
-   "wape": 0.4116,
-   "bias": -0.058,
-   "mase": 0.7067,
-   "n": 75,
-   "actual_units": 458.0
+   "wape": 0.4234,
+   "bias": 0.0598,
+   "mase": 0.7085,
+   "n": 73,
+   "actual_units": 431.0
   },
   {
    "model": "gbm",
    "category": "375ml",
-   "wape": 0.5688,
-   "bias": -0.0406,
-   "mase": 0.8223,
+   "wape": 0.5993,
+   "bias": -0.0208,
+   "mase": 0.8641,
    "n": 76,
-   "actual_units": 198.0
+   "actual_units": 199.0
   },
   {
    "model": "gbm",
    "category": "750ml",
-   "wape": 0.74,
-   "bias": 0.072,
-   "mase": 0.7585,
-   "n": 49,
-   "actual_units": 82.0
+   "wape": 0.7627,
+   "bias": 0.0806,
+   "mase": 0.8401,
+   "n": 51,
+   "actual_units": 91.0
   },
   {
    "model": "gbm",
    "category": "90ml",
-   "wape": 0.4134,
-   "bias": -0.0764,
-   "mase": 0.8154,
+   "wape": 0.4126,
+   "bias": 0.0057,
+   "mase": 0.8655,
    "n": 76,
-   "actual_units": 780.0
+   "actual_units": 824.0
   },
   {
    "model": "gbm",
    "category": "Beer",
-   "wape": 0.4593,
-   "bias": 0.0115,
-   "mase": 0.6481,
-   "n": 51,
-   "actual_units": 453.0
+   "wape": 0.4174,
+   "bias": -0.0305,
+   "mase": 0.5901,
+   "n": 48,
+   "actual_units": 427.0
   },
   {
    "model": "gbm",
    "category": "Wine",
-   "wape": 0.8378,
-   "bias": -0.3451,
-   "mase": 1.2577,
-   "n": 37,
-   "actual_units": 56.0
+   "wape": 0.6917,
+   "bias": -0.4227,
+   "mase": 1.2848,
+   "n": 33,
+   "actual_units": 62.0
   },
   {
    "model": "holt_winters",
    "category": "150ml",
-   "wape": 0.44,
-   "bias": -0.2903,
-   "mase": 0.8444,
-   "n": 23,
-   "actual_units": 139.0
+   "wape": 0.4256,
+   "bias": -0.1687,
+   "mase": 0.8203,
+   "n": 24,
+   "actual_units": 146.0
   },
   {
    "model": "holt_winters",
    "category": "180ml",
-   "wape": 0.414,
-   "bias": -0.0304,
-   "mase": 0.7013,
-   "n": 75,
-   "actual_units": 458.0
+   "wape": 0.4053,
+   "bias": 0.003,
+   "mase": 0.6807,
+   "n": 73,
+   "actual_units": 431.0
   },
   {
    "model": "holt_winters",
    "category": "375ml",
-   "wape": 0.5358,
-   "bias": -0.119,
-   "mase": 0.7665,
+   "wape": 0.5869,
+   "bias": -0.1269,
+   "mase": 0.8395,
    "n": 76,
-   "actual_units": 198.0
+   "actual_units": 199.0
   },
   {
    "model": "holt_winters",
    "category": "750ml",
-   "wape": 0.7071,
-   "bias": 0.0064,
-   "mase": 0.7299,
-   "n": 49,
-   "actual_units": 82.0
+   "wape": 0.7019,
+   "bias": -0.0509,
+   "mase": 0.7743,
+   "n": 51,
+   "actual_units": 91.0
   },
   {
    "model": "holt_winters",
    "category": "90ml",
-   "wape": 0.392,
-   "bias": -0.1474,
-   "mase": 0.7861,
+   "wape": 0.3656,
+   "bias": -0.1641,
+   "mase": 0.7948,
    "n": 76,
-   "actual_units": 780.0
+   "actual_units": 824.0
   },
   {
    "model": "holt_winters",
    "category": "Beer",
-   "wape": 0.5278,
-   "bias": 0.2299,
-   "mase": 0.7421,
-   "n": 51,
-   "actual_units": 453.0
+   "wape": 0.4158,
+   "bias": 0.1462,
+   "mase": 0.5887,
+   "n": 48,
+   "actual_units": 427.0
   },
   {
    "model": "holt_winters",
    "category": "Wine",
-   "wape": 0.8615,
-   "bias": -0.429,
-   "mase": 1.3015,
-   "n": 37,
-   "actual_units": 56.0
+   "wape": 0.8061,
+   "bias": -0.5699,
+   "mase": 1.5051,
+   "n": 33,
+   "actual_units": 62.0
   },
   {
    "model": "moving_average",
    "category": "150ml",
-   "wape": 0.4975,
-   "bias": -0.1302,
-   "mase": 0.9542,
-   "n": 23,
-   "actual_units": 139.0
+   "wape": 0.484,
+   "bias": -0.0709,
+   "mase": 0.9326,
+   "n": 24,
+   "actual_units": 146.0
   },
   {
    "model": "moving_average",
    "category": "180ml",
-   "wape": 0.4476,
-   "bias": -0.0103,
-   "mase": 0.7609,
-   "n": 75,
-   "actual_units": 458.0
+   "wape": 0.4303,
+   "bias": 0.0269,
+   "mase": 0.7237,
+   "n": 73,
+   "actual_units": 431.0
   },
   {
    "model": "moving_average",
    "category": "375ml",
-   "wape": 0.6085,
-   "bias": -0.0471,
-   "mase": 0.87,
+   "wape": 0.6273,
+   "bias": -0.072,
+   "mase": 0.8951,
    "n": 76,
-   "actual_units": 198.0
+   "actual_units": 199.0
   },
   {
    "model": "moving_average",
    "category": "750ml",
-   "wape": 0.735,
-   "bias": 0.141,
-   "mase": 0.7596,
-   "n": 49,
-   "actual_units": 82.0
+   "wape": 0.6935,
+   "bias": -0.0166,
+   "mase": 0.7638,
+   "n": 51,
+   "actual_units": 91.0
   },
   {
    "model": "moving_average",
    "category": "90ml",
-   "wape": 0.3886,
-   "bias": -0.1004,
-   "mase": 0.7807,
+   "wape": 0.3666,
+   "bias": -0.1163,
+   "mase": 0.7916,
    "n": 76,
-   "actual_units": 780.0
+   "actual_units": 824.0
   },
   {
    "model": "moving_average",
    "category": "Beer",
-   "wape": 0.4669,
-   "bias": 0.0558,
-   "mase": 0.6572,
-   "n": 51,
-   "actual_units": 453.0
+   "wape": 0.4242,
+   "bias": -0.027,
+   "mase": 0.5956,
+   "n": 48,
+   "actual_units": 427.0
   },
   {
    "model": "moving_average",
    "category": "Wine",
-   "wape": 0.8488,
-   "bias": -0.3507,
-   "mase": 1.2747,
-   "n": 37,
-   "actual_units": 56.0
+   "wape": 0.7807,
+   "bias": -0.4863,
+   "mase": 1.4469,
+   "n": 33,
+   "actual_units": 62.0
   },
   {
    "model": "seasonal_naive",
    "category": "150ml",
-   "wape": 0.518,
-   "bias": -0.2158,
-   "mase": 0.9946,
-   "n": 23,
-   "actual_units": 139.0
+   "wape": 0.6301,
+   "bias": 0.0959,
+   "mase": 1.2135,
+   "n": 24,
+   "actual_units": 146.0
   },
   {
    "model": "seasonal_naive",
    "category": "180ml",
-   "wape": 0.5284,
-   "bias": -0.0393,
-   "mase": 0.8918,
-   "n": 75,
-   "actual_units": 458.0
+   "wape": 0.5499,
+   "bias": -0.0487,
+   "mase": 0.91,
+   "n": 73,
+   "actual_units": 431.0
   },
   {
    "model": "seasonal_naive",
    "category": "375ml",
-   "wape": 0.6515,
-   "bias": -0.1263,
-   "mase": 0.9276,
+   "wape": 0.7236,
+   "bias": -0.1005,
+   "mase": 1.0456,
    "n": 76,
-   "actual_units": 198.0
+   "actual_units": 199.0
   },
   {
    "model": "seasonal_naive",
    "category": "750ml",
-   "wape": 1.0,
-   "bias": 0.0976,
-   "mase": 1.0366,
-   "n": 49,
-   "actual_units": 82.0
+   "wape": 0.8462,
+   "bias": -0.0769,
+   "mase": 0.9547,
+   "n": 51,
+   "actual_units": 91.0
   },
   {
    "model": "seasonal_naive",
    "category": "90ml",
-   "wape": 0.4731,
-   "bias": -0.091,
-   "mase": 0.9484,
+   "wape": 0.4612,
+   "bias": -0.0922,
+   "mase": 0.9778,
    "n": 76,
-   "actual_units": 780.0
+   "actual_units": 824.0
   },
   {
    "model": "seasonal_naive",
    "category": "Beer",
-   "wape": 0.638,
-   "bias": -0.1788,
-   "mase": 0.8916,
-   "n": 51,
-   "actual_units": 453.0
+   "wape": 0.5386,
+   "bias": 0.0796,
+   "mase": 0.7566,
+   "n": 48,
+   "actual_units": 427.0
   },
   {
    "model": "seasonal_naive",
    "category": "Wine",
-   "wape": 1.125,
-   "bias": -0.125,
-   "mase": 1.677,
-   "n": 37,
-   "actual_units": 56.0
+   "wape": 1.0161,
+   "bias": -0.5645,
+   "mase": 1.9278,
+   "n": 33,
+   "actual_units": 62.0
   },
   {
    "model": "selected_per_category",
    "category": "150ml",
-   "wape": 0.4696,
-   "bias": -0.2788,
-   "mase": 0.9011,
-   "n": 23,
-   "actual_units": 139.0
+   "wape": 0.4256,
+   "bias": -0.1687,
+   "mase": 0.8203,
+   "n": 24,
+   "actual_units": 146.0
   },
   {
    "model": "selected_per_category",
    "category": "180ml",
-   "wape": 0.4116,
-   "bias": -0.058,
-   "mase": 0.7067,
-   "n": 75,
-   "actual_units": 458.0
+   "wape": 0.4234,
+   "bias": 0.0598,
+   "mase": 0.7085,
+   "n": 73,
+   "actual_units": 431.0
   },
   {
    "model": "selected_per_category",
    "category": "375ml",
-   "wape": 0.5688,
-   "bias": -0.0406,
-   "mase": 0.8223,
+   "wape": 0.5993,
+   "bias": -0.0208,
+   "mase": 0.8641,
    "n": 76,
-   "actual_units": 198.0
+   "actual_units": 199.0
   },
   {
    "model": "selected_per_category",
    "category": "750ml",
-   "wape": 0.74,
-   "bias": 0.072,
-   "mase": 0.7585,
-   "n": 49,
-   "actual_units": 82.0
+   "wape": 0.7627,
+   "bias": 0.0806,
+   "mase": 0.8401,
+   "n": 51,
+   "actual_units": 91.0
   },
   {
    "model": "selected_per_category",
    "category": "90ml",
-   "wape": 0.4134,
-   "bias": -0.0764,
-   "mase": 0.8154,
+   "wape": 0.3656,
+   "bias": -0.1641,
+   "mase": 0.7948,
    "n": 76,
-   "actual_units": 780.0
+   "actual_units": 824.0
   },
   {
    "model": "selected_per_category",
    "category": "Beer",
-   "wape": 0.4593,
-   "bias": 0.0115,
-   "mase": 0.6481,
-   "n": 51,
-   "actual_units": 453.0
+   "wape": 0.4174,
+   "bias": -0.0305,
+   "mase": 0.5901,
+   "n": 48,
+   "actual_units": 427.0
   },
   {
    "model": "selected_per_category",
    "category": "Wine",
-   "wape": 0.8378,
-   "bias": -0.3451,
-   "mase": 1.2577,
-   "n": 37,
-   "actual_units": 56.0
+   "wape": 0.6917,
+   "bias": -0.4227,
+   "mase": 1.2848,
+   "n": 33,
+   "actual_units": 62.0
   }
  ],
  "festival_days_backtest": [
   {
    "model": "gbm",
-   "wape": 0.4744,
-   "bias": -0.2317,
-   "mase": 1.2345,
+   "wape": 0.4778,
+   "bias": -0.182,
+   "mase": 1.2574,
    "n": 93,
    "actual_units": 830.0
   },
   {
    "model": "holt_winters",
-   "wape": 0.5278,
-   "bias": -0.4446,
-   "mase": 1.3584,
+   "wape": 0.5331,
+   "bias": -0.4581,
+   "mase": 1.3669,
    "n": 93,
    "actual_units": 830.0
   },
   {
    "model": "moving_average",
-   "wape": 0.5464,
-   "bias": -0.472,
-   "mase": 1.3801,
+   "wape": 0.5461,
+   "bias": -0.4774,
+   "mase": 1.3836,
    "n": 93,
    "actual_units": 830.0
   },
   {
    "model": "seasonal_naive",
-   "wape": 0.6205,
-   "bias": -0.4663,
-   "mase": 1.5831,
+   "wape": 0.5735,
+   "bias": -0.5108,
+   "mase": 1.4452,
    "n": 93,
    "actual_units": 830.0
   },
   {
    "model": "selected_per_category",
-   "wape": 0.4744,
-   "bias": -0.2317,
-   "mase": 1.2345,
+   "wape": 0.4901,
+   "bias": -0.3034,
+   "mase": 1.2889,
    "n": 93,
    "actual_units": 830.0
   }
  ],
- "festival_days_holdout": []
+ "festival_days_holdout": [
+  {
+   "model": "gbm",
+   "wape": 0.5899,
+   "bias": 0.331,
+   "mase": 1.3227,
+   "n": 28,
+   "actual_units": 184.0
+  },
+  {
+   "model": "holt_winters",
+   "wape": 0.4526,
+   "bias": -0.2135,
+   "mase": 1.1245,
+   "n": 28,
+   "actual_units": 184.0
+  },
+  {
+   "model": "moving_average",
+   "wape": 0.4527,
+   "bias": -0.2227,
+   "mase": 1.078,
+   "n": 28,
+   "actual_units": 184.0
+  },
+  {
+   "model": "seasonal_naive",
+   "wape": 0.4891,
+   "bias": -0.1196,
+   "mase": 1.1938,
+   "n": 28,
+   "actual_units": 184.0
+  },
+  {
+   "model": "selected_per_category",
+   "wape": 0.5544,
+   "bias": -0.018,
+   "mase": 1.2935,
+   "n": 28,
+   "actual_units": 184.0
+  }
+ ]
 }

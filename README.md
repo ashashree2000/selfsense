@@ -36,27 +36,29 @@ The FastAPI service serves the same results for other systems; the app doesn't n
 ## Results
 
 <!-- RESULTS:START -->
-Updated automatically by the weekly retraining job. Data up to 2026-12-19.
+Updated automatically by the weekly retraining job. Data up to 2026-12-26.
 
 ### Forecast error on the last 28 days (held out)
 
 | Model | WAPE | vs baseline | MASE | 80% range coverage |
 |---|---|---|---|---|
-| Seasonal naive (baseline) | 57.5% | — | 1.01 | 83.7% |
-| Moving average | 46.9% | -18% | 0.83 | 77.0% |
-| Holt-Winters | 46.5% | -19% | 0.81 | 76.7% |
-| Gradient boosting | 46.4% | -19% | 0.81 | 74.9% |
+| Seasonal naive (baseline) | 56.1% | — | 1.04 | 81.1% |
+| Moving average | 44.8% | -20% | 0.84 | 79.3% |
+| Holt-Winters | 43.4% | -23% | 0.82 | 76.9% |
+| Gradient boosting | 46.0% | -18% | 0.84 | 73.8% |
 
-The live model uses the best model per category, chosen on the backtest (gradient boosting for 7 of 7 categories): 46.4% WAPE.
+The live model uses the best model per category, chosen on the backtest (holt-winters for 2, gradient boosting for 5 of 7 categories): 43.8% WAPE.
+
+On festival days, gradient boosting had 59.0% WAPE vs 48.9% for the baseline. All models still under-forecast festivals.
 
 ### Reorder simulation (91 days, simulated)
 
 | Policy | Out-of-stock product-days | Lost sales (units) | Fill rate | Avg stock held (units) |
 |---|---|---|---|---|
-| Current fixed rule | 136 | 834 | 89.5% | 353 |
-| Forecast-based, 90% service | 30 | 206 | 97.4% | 442 |
-| Forecast-based, 95% service | 25 | 170 | 97.9% | 476 |
-| Forecast-based, 98% service | 22 | 151 | 98.1% | 510 |
+| Current fixed rule | 147 | 772 | 90.4% | 353 |
+| Forecast-based, 90% service | 29 | 140 | 98.2% | 433 |
+| Forecast-based, 95% service | 21 | 90 | 98.9% | 466 |
+| Forecast-based, 98% service | 13 | 74 | 99.1% | 504 |
 
 ### Data checks (against problems planted in the synthetic data)
 
@@ -66,7 +68,7 @@ The live model uses the best model per category, chosen on the backtest (gradien
 | Credit sale no name | 11 | 11 | 100.0% | 100.0% |
 | Sale at zero stock | 14 | 14 | 100.0% | 100.0% |
 | Ledger balance mismatch | 11 | 11 | 100.0% | 100.0% |
-| Shrinkage | 3 | 3 | 100.0% | 100.0% |
+| Shrinkage | 2 | 2 | 100.0% | 100.0% |
 | Demand spike | 9 | 17 | 23.5% | 44.4% |
 | Demand drop | 6 | 7 | 14.3% | 16.7% |
 
@@ -74,14 +76,14 @@ The live model uses the best model per category, chosen on the backtest (gradien
 
 | Version | Holdout WAPE | Previous model, same days | Result |
 |---|---|---|---|
-| v20261114-146a28d | 47.4% | 47.4% | replaced later |
 | v20261121-22e2f6b | 51.3% | 50.4% | replaced later |
 | v20261128-1a711f6 | 49.7% | 51.7% | replaced later |
 | v20261205-9212d53 | 50.1% | 46.5% | rejected |
 | v20261212-cc37e4e | 46.5% | 46.5% | replaced later |
-| v20261219-7980a54 | 46.4% | 45.6% | live |
+| v20261219-7980a54 | 46.4% | 45.6% | replaced later |
+| v20261226-b78349b | 43.8% | 46.0% | live |
 
-Last week's live forecast error was 49.8% (holdout at training: 46.5%). Drift check: no drift detected.
+Last week's live forecast error was 45.2% (holdout at training: 46.4%). Drift check: no drift detected.
 <!-- RESULTS:END -->
 
 ## Design choices
